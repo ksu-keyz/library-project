@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Library Catalog</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Supabase Auth + RLS</p>
+        <h1>Library Catalog</h1>
+        <p class="lede">Anyone can browse. Sign in to see content for your role.</p>
+      </div>
+      <div class="header-actions">
+        <span class="badge" id="connectionBadge">Connecting…</span>
+
+        <div id="sessionGuest" hidden>
+          <a class="button button--primary button--small" href="login.html">Sign in</a>
+        </div>
+
+        <div id="sessionUser" hidden>
+          <span class="role-pill" id="userRole">—</span>
+          <strong id="userEmail">—</strong>
+          <a id="adminLink" class="button button--ghost button--small" href="admin.html" hidden>Manage users</a>
+          <button type="button" id="signOutButton" class="button button--ghost button--small">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="accessTitle">
+      <h2 id="accessTitle">Your access</h2>
+      <p id="accessText" class="hint"></p>
+      <form id="profileForm" class="grid grid--profile" hidden>
+        <label class="field">
+          <span>Display name</span>
+          <input id="profileName" type="text" maxlength="100" required />
+        </label>
+        <div class="actions">
+          <button type="submit" id="saveProfileButton" class="button button--primary">Save profile</button>
+        </div>
+      </form>
+      <p id="profileStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="adminBookPanel" hidden aria-labelledby="formTitle">
+      <div class="section-head">
+        <h2 id="formTitle">Add / edit a book</h2>
+        <span class="role-pill role-pill--admin">admin only</span>
+      </div>
+      <form id="bookForm" class="grid" novalidate>
+        <input type="hidden" id="bookId" />
+
+        <label class="field">
+          <span>Title</span>
+          <input id="title" name="title" type="text" placeholder="e.g. The Hobbit" required maxlength="200" />
+        </label>
+
+        <label class="field">
+          <span>Author</span>
+          <input id="author" name="author" type="text" placeholder="e.g. J.R.R. Tolkien" required maxlength="200" />
+        </label>
+
+        <label class="field field--small">
+          <span>Year</span>
+          <input id="year" name="year" type="number" min="0" max="2100" placeholder="1937" required />
+        </label>
+
+        <label class="field field--small">
+          <span>Price ($)</span>
+          <input id="price" name="price" type="number" min="0" step="0.01" placeholder="14.25" required />
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="saveButton" class="button button--primary">Add book</button>
+          <button type="button" id="cancelButton" class="button button--ghost" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <p id="formStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="catalogTitle">
+      <div class="section-head">
+        <h2 id="catalogTitle">Books <span id="bookCount" class="count">0</span></h2>
+        <label class="search">
+          <span class="sr-only">Search books</span>
+          <input id="search" type="search" placeholder="Search title or author…" autocomplete="off" />
+        </label>
+      </div>
+
+      <p id="listStatus" class="status" role="status" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Title</th>
+              <th scope="col">Author</th>
+              <th scope="col">Year</th>
+              <th scope="col">Price</th>
+              <th scope="col" class="right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookRows"></tbody>
+        </table>
+      </div>
+
+      <p id="emptyState" class="empty" hidden>No books found. Add one above or clear your search.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

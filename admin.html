@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User management — Library Catalog</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Administrator only</p>
+        <h1>User management</h1>
+        <p class="lede">Assign roles. Users can edit only their own profile; admins can manage everyone and the book catalog.</p>
+      </div>
+      <a class="badge" href="index.html">← Back to catalog</a>
+    </header>
+
+    <section class="panel" id="deniedPanel" hidden>
+      <h2>Access denied</h2>
+      <p id="deniedMessage" class="hint">Sign in with an administrator account to manage users.</p>
+
+      <form id="adminAuthForm" class="grid grid--auth" hidden>
+        <label class="field">
+          <span>Email</span>
+          <input id="adminAuthEmail" type="email" autocomplete="email" placeholder="admin@library.test" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="adminAuthPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </label>
+        <div class="actions">
+          <button type="submit" id="adminAuthSubmit" class="button button--primary">Sign in</button>
+        </div>
+      </form>
+      <p id="adminAuthStatus" class="status" role="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <a class="button button--primary" href="login.html">Go to sign in</a>
+        <a class="button button--ghost" href="index.html">Back to catalog</a>
+      </div>
+    </section>
+
+    <section class="panel" id="adminPanel" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Users <span id="userCount" class="count">0</span></h2>
+          <p class="hint">Signed in as <strong id="adminEmail">—</strong></p>
+        </div>
+        <button type="button" id="adminSignOut" class="button button--ghost">Sign out</button>
+      </div>
+
+      <p id="adminStatus" class="status" role="status" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Email</th>
+              <th scope="col">Name</th>
+              <th scope="col">Role</th>
+              <th scope="col">Created</th>
+              <th scope="col" class="right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="userRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

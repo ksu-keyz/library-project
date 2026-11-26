@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in — Library Catalog</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="shell auth-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Library Catalog</p>
+        <h1 id="pageTitle">Sign in</h1>
+        <p class="lede">Sign in first — the catalog then shows content for your role. New accounts are added automatically as <strong>user</strong>.</p>
+      </div>
+      <a class="badge" href="index.html">← Browse catalog</a>
+    </header>
+
+    <section class="panel">
+      <form id="loginForm" class="grid grid--auth">
+        <label class="field">
+          <span>Email</span>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required minlength="6" />
+        </label>
+        <div class="actions">
+          <button type="submit" id="loginSubmit" class="button button--primary">Sign in</button>
+          <button type="button" id="loginModeButton" class="button button--ghost">Create account</button>
+        </div>
+      </form>
+
+      <p id="loginStatus" class="status" role="status" aria-live="polite"></p>
+      <p id="loginHint" class="hint">
+        Test accounts:
+        <button type="button" class="link-button" data-fill="admin">admin@library.test</button> /
+        <button type="button" class="link-button" data-fill="user">user@library.test</button>
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/login.js" defer></script>
+</body>
+</html>
