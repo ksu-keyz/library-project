@@ -1,2 +1,2 @@
-#Library site
-###A library website that displays a book catalogue. Users can browse the catalogue and search for a specific book, author, publication year, or price using the search bar. Admins can update the catalogue and manage user roles.
+# Library site
+### A library website that displays a book catalogue. Users can browse the catalogue and search for a specific book, author, publication year, or price using the search bar. Admins can update the catalogue and manage user roles.
